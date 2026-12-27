@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel FAMS - Publicar Notícia</title>
+<link rel="icon" type="image/png" href="logo-fams.png">
+<style>
+*{box-sizing:border-box;font-family:Arial}body{background:#f4f4f4;padding:20px}.box{max-width:650px;margin:auto;background:#fff;padding:25px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}h1{color:#0a7a3a;text-align:center}label{font-weight:bold;display:block;margin-top:15px}input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-top:5px;font-size:16px}textarea{height:180px}button{background:#0a7a3a;color:#fff;border:none;padding:15px;width:100%;border-radius:30px;font-size:17px;font-weight:bold;margin-top:20px;cursor:pointer}button:disabled{background:#888;cursor:not-allowed}.btn-vermelho{background:#c00}.btn-cancelar{background:#666;display:none}.noticia{border:1px solid #eee;padding:12px;border-radius:10px;margin-top:10px;display:flex;gap:10px;align-items:center}.noticia img{width:70px;height:70px;object-fit:cover;border-radius:8px;flex-shrink:0}.noticia-acoes{display:flex;gap:6px;flex-wrap:wrap}.noticia-acoes button{width:auto;padding:8px 12px;font-size:13px;margin-top:0;border-radius:20px}.btn-editar{background:#ff9900;color:#fff}.aviso-edicao{display:none;background:#fff8e1;border:1px solid #ff9900;color:#8a5200;padding:10px 14px;border-radius:10px;margin-top:12px;font-size:14px;font-weight:bold}
+.card-visitas{background:#f0f8f3;border:1px solid #cde5d6;border-left:5px solid #0a7a3a;padding:18px 20px;border-radius:12px;margin:15px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.card-visitas h3{color:#0a7a3a;font-size:16px;margin:0 0 4px}
+.card-visitas .num-visitas{font-size:28px;font-weight:bold;color:#111;margin:0}
+.card-visitas small{color:#555;display:block;margin-top:2px}
+.btn-atualizar-visitas{width:auto !important;margin:0 !important;padding:10px 16px !important;font-size:13px !important;border-radius:20px !important;background:#0a7a3a}
+</style>
+</head>
+<body>
+<div class="box" id="login">
+  <h1>Painel da FAMS</h1>
+  <p style="text-align:center">Área restrita para publicar notícias</p>
+  <label>Senha:</label>
+  <input type="password" id="senha" placeholder="Digite a senha">
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<div class="box" id="painel" style="display:none">
+  <h1 id="titulo-form">Publicar Notícia</h1>
+
+  <div class="card-visitas">
+    <div>
+      <h3>📊 Acessos do Site (Tempo Real)</h3>
+      <p class="num-visitas" id="total-visitas">Carregando...</p>
+      <small>Atualiza na hora a cada página aberta</small>
+    </div>
+    <button class="btn-atualizar-visitas" onclick="carregarDados()">🔄 Atualizar</button>
+  </div>
+
+  <div class="aviso-edicao" id="aviso-edicao">✏️ Você está editando uma notícia já publicada. Altere o que quiser e clique em "SALVAR ALTERAÇÕES".</div>
+
+  <label>Título:</label>
+  <input id="titulo" placeholder="Ex: Reunião da FAMS em Serra Centro">
+
+  <label>Categoria:</label>
+  <select id="categoria">
+    <option>A FAMS</option>
+    <option>NOTÍCIAS</option>
+    <option>INFORMAÇÕES</option>
+  </select>
+
+  <label>Texto COMPLETO:</label>
+  <textarea id="texto" placeholder="Escreva aqui TUDO que vai aparecer no site..."></textarea>
+
+  <label>Fotos (pode escolher até 5):</label>
+  <input type="file" id="foto" accept="image/*" multiple>
+  <p style="font-size:13px;color:#666">Segure e selecione várias fotos de uma vez. A primeira vai ser a capa. Ao editar, se não escolher novas fotos, as fotos atuais serão mantidas.</p>
+  <div id="previa" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"></div>
+
+  <label>Link direto da foto de capa para o WhatsApp (opcional - https://...):</label>
+  <input id="foto_capa_url" placeholder="Ex: https://i.ibb.co/... ou https://fams.org.br/fotos/...">
+  <p style="font-size:13px;color:#666">Se você colar um link público <b>https://</b> aqui, ele será usado como capa no site e no link do WhatsApp (prioridade sobre o arquivo enviado acima).</p>
+
+  <label>Link do Vídeo (YouTube - opcional):</label>
+  <input id="video" placeholder="Ex: https://www.youtube.com/watch?v=...">
+  <p style="font-size:13px;color:#666">Cole um link do YouTube (vídeo normal, youtu.be ou Shorts).</p>
+
+  <label>Hyperlink / Link Externo (opcional):</label>
+  <input id="link_url" placeholder="Ex: https://www.serra.es.gov.br/...">
+  <label>Texto do botão do link (opcional):</label>
+  <input id="link_texto" placeholder="Ex: Acessar edital / Ver matéria completa">
+  <p style="font-size:13px;color:#666">Se preencher o link, aparecerá um botão clicável dentro da notícia.</p>
+
+  <button id="btn-publicar" onclick="publicar()">📢 PUBLICAR NO SITE</button>
+  <button id="btn-cancelar" class="btn-cancelar" onclick="cancelarEdicao()">✖ Cancelar Edição</button>
+  <button class="btn-vermelho" onclick="sair()">Sair do Painel</button>
+
+  <h3 style="margin-top:30px">Notícias já publicadas:</h3>
+  <div id="lista"><p>Carregando...</p></div>
+
+  <h3 style="margin-top:30px">Associações Cadastradas:</h3>
+  <div id="lista-assoc"><p>Carregando...</p></div>
+
+  <p style="margin-top:20px"><a href="index.html">← Voltar para o site</a></p>
+</div>
+
+<script>
+const DB_URL = 'https://fams-43f66-default-rtdb.firebaseio.com';
+// Opcional: cole sua chave gratuita da API do ImgBB (https://api.imgbb.com/) abaixo
+// para enviar automaticamente as fotos escolhidas e gerar link https:// para o WhatsApp!
+const IMGBB_API_KEY = '';
+
+let noticiasServidor = [];
+let associacoesServidor = [];
+let visitasNoticias = {};
+let editandoIndex = null;
+
+function redimensionarImagem(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxLargura = 900;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxLargura) {
+          h = Math.round((h * maxLargura) / w);
+          w = maxLargura;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function uploadImgBB(dataUrl) {
+  const base64 = dataUrl.split(',')[1];
+  const formData = new FormData();
+  formData.append('image', base64);
+  const resp = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+    method: 'POST',
+    body: formData
+  });
+  const json = await resp.json();
+  if (json && json.success && json.data && json.data.url) {
+    return json.data.url;
+  }
+  return dataUrl;
+}
+
+document.getElementById('foto').addEventListener('change', function() {
+  let box = document.getElementById('previa');
+  box.innerHTML = '';
+  for (let f of this.files) {
+    let r = new FileReader();
+    r.onload = e => {
+      box.innerHTML += `<img src="${e.target.result}" style="width:80px;height:60px;object-fit:cover;border-radius:8px">`;
+    };
+    r.readAsDataURL(f);
+  }
+});
+
+async function carregarDados() {
+  try {
+    const resp = await fetch(`${DB_URL}/dados_fams.json?t=${Date.now()}`);
+    const dados = await resp.json();
+    noticiasServidor = (dados && dados.noticias) ? dados.noticias : [];
+    associacoesServidor = (dados && dados.associacoes) ? dados.associacoes : [];
+    const totalVisitas = (dados && dados.visitas && dados.visitas.total) ? Number(dados.visitas.total) : 0;
+    visitasNoticias = (dados && dados.visitas && dados.visitas.noticias) ? dados.visitas.noticias : {};
+    document.getElementById('total-visitas').innerText = totalVisitas + ' visualizações';
+    listar();
+    listarAssoc();
+  } catch (err) {
+    document.getElementById('total-visitas').innerText = 'Erro ao carregar';
+    alert('Erro ao conectar com o banco de dados na nuvem. Verifique as regras do Firebase.');
+  }
+}
+
+function entrar() {
+  const s = document.getElementById('senha').value;
+  if (s === 'fams2026') {
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('painel').style.display = 'block';
+    carregarDados();
+  } else {
+    alert('Senha errada!');
+  }
+}
+
+function sair() { location.reload(); }
+
+function editar(i) {
+  const n = noticiasServidor[i];
+  if (!n) return;
+  editandoIndex = i;
+
+  document.getElementById('titulo-form').innerText = 'Editar Notícia';
+  document.getElementById('aviso-edicao').style.display = 'block';
+  document.getElementById('btn-cancelar').style.display = 'block';
+  document.getElementById('btn-publicar').innerText = '💾 SALVAR ALTERAÇÕES';
+
+  document.getElementById('titulo').value = n.titulo || '';
+  document.getElementById('categoria').value = n.categoria || 'NOTÍCIAS';
+  document.getElementById('texto').value = n.texto || '';
+  document.getElementById('video').value = n.video || '';
+  document.getElementById('link_url').value = n.link_url || '';
+  document.getElementById('link_texto').value = n.link_texto || '';
+  document.getElementById('foto').value = '';
+
+  const fotosAtuais = n.fotos || (n.foto ? [n.foto] : []);
+  const primeiraHttp = fotosAtuais.find(f => typeof f === 'string' && /^https?:\/\//i.test(f));
+  document.getElementById('foto_capa_url').value = primeiraHttp || '';
+
+  document.getElementById('previa').innerHTML = fotosAtuais
+    .map(f => `<img src="${f}" style="width:80px;height:60px;object-fit:cover;border-radius:8px;border:2px solid #0a7a3a">`)
+    .join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cancelarEdicao() {
+  editandoIndex = null;
+  document.getElementById('titulo-form').innerText = 'Publicar Notícia';
+  document.getElementById('aviso-edicao').style.display = 'none';
+  document.getElementById('btn-cancelar').style.display = 'none';
+  document.getElementById('btn-publicar').innerText = '📢 PUBLICAR NO SITE';
+
+  document.getElementById('titulo').value = '';
+  document.getElementById('texto').value = '';
+  document.getElementById('foto').value = '';
+  document.getElementById('foto_capa_url').value = '';
+  document.getElementById('previa').innerHTML = '';
+  document.getElementById('video').value = '';
+  document.getElementById('link_url').value = '';
+  document.getElementById('link_texto').value = '';
+}
+
+async function publicar() {
+  let titulo = document.getElementById('titulo').value.trim();
+  let categoria = document.getElementById('categoria').value;
+  let texto = document.getElementById('texto').value.trim();
+  let video = document.getElementById('video').value.trim();
+  let link_url = document.getElementById('link_url').value.trim();
+  let link_texto = document.getElementById('link_texto').value.trim();
+  let fotoCapaUrl = document.getElementById('foto_capa_url').value.trim();
+
+  if (!titulo || !texto) {
+    alert('Preencha título e texto!');
+    return;
+  }
+
+  if (link_url && !/^https?:\/\//i.test(link_url)) {
+    link_url = 'https://' + link_url;
+  }
+
+  if (fotoCapaUrl && !/^https?:\/\//i.test(fotoCapaUrl)) {
+    fotoCapaUrl = 'https://' + fotoCapaUrl;
+  }
+
+  const btn = document.getElementById('btn-publicar');
+  btn.disabled = true;
+  btn.innerText = editandoIndex !== null ? '⏳ Salvando alterações...' : '⏳ Publicando no site...';
+
+  try {
+    let arquivos = Array.from(document.getElementById('foto').files).slice(0, 5);
+    let fotos = [];
+
+    if (arquivos.length > 0) {
+      for (let arq of arquivos) {
+        const dataUrl = await redimensionarImagem(arq);
+        if (IMGBB_API_KEY) {
+          fotos.push(await uploadImgBB(dataUrl));
+        } else {
+          fotos.push(dataUrl);
+        }
+      }
+    } else if (editandoIndex !== null) {
+      const antiga = noticiasServidor[editandoIndex];
+      fotos = antiga.fotos ? [...antiga.fotos] : (antiga.foto ? [antiga.foto] : []);
+    }
+
+    if (fotoCapaUrl) {
+      fotos = [fotoCapaUrl, ...fotos.filter(f => f !== fotoCapaUrl)];
+    }
+
+    if (fotos.length === 0) {
+      fotos = ['https://fams.org.br/logo-fams.png'];
+    }
+
+    if (editandoIndex !== null) {
+      const antiga = noticiasServidor[editandoIndex];
+      noticiasServidor[editandoIndex] = {
+        titulo,
+        categoria,
+        texto,
+        fotos,
+        foto: fotos[0] || '',
+        video,
+        link_url,
+        link_texto,
+        data: antiga.data || new Date().toLocaleDateString('pt-BR')
+      };
+    } else {
+      noticiasServidor.push({
+        titulo,
+        categoria,
+        texto,
+        fotos,
+        foto: fotos[0] || '',
+        video,
+        link_url,
+        link_texto,
+        data: new Date().toLocaleDateString('pt-BR')
+      });
+    }
+
+    const resp = await fetch(`${DB_URL}/dados_fams/noticias.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(noticiasServidor)
+    });
+
+    if (resp.ok) {
+      alert(editandoIndex !== null ? 'Alterações salvas com sucesso!' : 'Publicado com ' + fotos.length + ' foto(s)! Já está visível para todos no site.');
+      cancelarEdicao();
+      listar();
+    } else {
+      alert('Erro ao guardar no Firebase.');
+    }
+  } catch (e) {
+    alert('Falha na comunicação com o Firebase.');
+  } finally {
+    btn.disabled = false;
+    btn.innerText = editandoIndex !== null ? '💾 SALVAR ALTERAÇÕES' : '📢 PUBLICAR NO SITE';
+  }
+}
+
+function listar() {
+  let html = '';
+  noticiasServidor.forEach((n, i) => {
+    let capa = (n.fotos && n.fotos[0]) || n.foto;
+    let qtd = (n.fotos && n.fotos.length) || 1;
+    let temVideo = n.video ? ' - 🎥 Vídeo' : '';
+    let temLink = n.link_url ? ' - 🔗 Link' : '';
+    let views = Number(visitasNoticias[i]) || 0;
+    html += `<div class="noticia"><img src="${capa}"><div style="flex:1"><b>${n.titulo}</b><br><small>${n.data} - ${n.categoria} - ${qtd} foto(s)${temVideo}${temLink} - <b>👁️ ${views} visualização(ões)</b></small></div><div class="noticia-acoes"><button class="btn-editar" onclick="editar(${i})">Editar</button><button style="background:#c00" onclick="excluir(${i})">Excluir</button></div></div>`;
+  });
+  document.getElementById('lista').innerHTML = html || '<p>Nenhuma notícia ainda.</p>';
+}
+
+async function excluir(i) {
+  if (!confirm('Excluir essa notícia?')) return;
+  if (editandoIndex === i) cancelarEdicao();
+  noticiasServidor.splice(i, 1);
+  await fetch(`${DB_URL}/dados_fams/noticias.json`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(noticiasServidor)
+  });
+  listar();
+}
+
+function listarAssoc() {
+  let html = '';
+  associacoesServidor.forEach((a, i) => {
+    html += `<div class="noticia"><div style="flex:1"><b>${a.nome}</b><br><small>${a.bairro} - ${a.regiao} - ${a.data}</small><br>Presidente: ${a.presidente} - ${a.whats}<br>E-mail: ${a.email || '-'} - Associados: ${a.associados || '-'}<br>Precisa: ${a.obs || '-'}</div><button style="width:auto;padding:8px 12px;background:#c00" onclick="excluirAssoc(${i})">Excluir</button></div>`;
+  });
+  document.getElementById('lista-assoc').innerHTML = html || '<p>Nenhuma associação cadastrada ainda.</p>';
+}
+
+async function excluirAssoc(i) {
+  if (!confirm('Excluir esse cadastro?')) return;
+  associacoesServidor.splice(i, 1);
+  await fetch(`${DB_URL}/dados_fams/associacoes.json`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(associacoesServidor)
+  });
+  listarAssoc();
+}
+</script>
+</body>
+</html>

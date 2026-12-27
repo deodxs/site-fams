@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diretoria - FAMS | Gestão 2024-2027</title>
+<link rel="icon" type="image/png" href="logo-fams.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif}
+  body{background:#f4f4f4;color:#222}
+  header{background:#fff;padding:5px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+  .logo img{height:140px;width:auto;display:block}
+  nav{display:flex;gap:20px;flex-wrap:wrap}
+  nav a{text-decoration:none;color:#0a7a3a;font-weight:bold;font-size:16px}
+  nav a:hover{color:#ff9900}
+  .container{max-width:1100px;margin:auto;padding:30px 15px}
+  .section-title{font-size:26px;color:#0a7a3a;margin-bottom:5px}
+  .section-sub{color:#666;margin-bottom:20px}
+  .btn{background:#ffcc00;color:#000;padding:13px 25px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block}
+  .diretoria-busca{width:100%;max-width:600px;display:block;margin:15px auto;padding:14px;border:2px solid #0a7a3a;border-radius:30px;font-size:16px}
+  .diretoria-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+  .diretoria-card{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+  .diretoria-card b{display:block;font-size:16px;color:#111}
+  .diretoria-card span{color:#555;font-size:14px}
+  .diretoria-card.destaque{border:2px solid #0a7a3a;background:#eaf7ef}
+  footer{background:#111;color:#ddd;padding:30px 15px;text-align:center;margin-top:30px}
+  footer img{height:100px;margin-bottom:10px}
+  footer b{color:#fff}
+  @media(max-width:768px){header{flex-direction:column;gap:5px;padding:10px} .logo img{height:95px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="logo-fams.png" alt="FAMS"></div>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="index.html#quem-somos">A FAMS</a>
+    <a href="diretoria.html">Diretoria</a>
+    <a href="noticias.html">Notícias</a>
+    <a href="index.html#regioes">Regiões</a>
+    <a href="index.html#amo">AMO</a>
+    <a href="cadastro-associacao.html">Cadastrar Associação</a>
+    <a href="index.html#contato">Contato</a>
+  </nav>
+</header>
+<div class="container">
+  <h2 class="section-title">Nossa Diretoria</h2>
+  <p class="section-sub">Diretoria completa da FAMS - Gestão 2024 / 2027. Tudo como Diretoria.</p>
+  <input class="diretoria-busca" id="busca-diretoria" onkeyup="filtrarDiretoria()" placeholder="🔍 Digite o nome ou o cargo...">
+  <div style="text-align:center;margin:15px 0"><a href="index.html" class="btn">← Voltar para o site</a></div>
+  <div class="diretoria-grid" id="lista-diretoria">
+    <div class="diretoria-card destaque"><span>Presidente</span><b>Marilene Gomes Almeida</b></div>
+    <div class="diretoria-card destaque"><span>Vice-Presidente</span><b></b></div>
+    <div class="diretoria-card"><span>Diretor Geral Administrativo</span><b>Jean Carlo Cassiano</b></div>
+    <div class="diretoria-card"><span>2º Diretor Geral Administrativo</span><b>Aguinaldo Celante</b></div>
+    <div class="diretoria-card"><span>Diretor de Imprensa e Comunicação</span><b>Joao Hermes Scardini Portella</b></div>
+    <div class="diretoria-card"><span>Diretor de Finanças</span><b>Osmar Pimenta</b></div>
+    <div class="diretoria-card"><span>2º Diretor de Finanças</span><b>Maria Izabel Olmo Serri</b></div>
+    <div class="diretoria-card"><span>Diretor de Saúde</span><b>Antonio Carlos Nogueira do Nascimento</b></div>
+    <div class="diretoria-card"><span>Diretor de Educação</span><b>Leticia Marcia Scardini Portella</b></div>
+    <div class="diretoria-card"><span>Diretor de Ação Social</span><b></b></div>
+    <div class="diretoria-card"><span>Diretor de Assuntos Sociais e Pessoas com Deficiência</span><b>Paulo Sergio Vieira Araujo</b></div>
+    <div class="diretoria-card"><span>Diretor de Transporte e Mobilidade Urbana</span><b>Carlos Alberto Dias dos Santos</b></div>
+    <div class="diretoria-card"><span>Diretoria de Habitação e Regularização Fundiária</span><b>Marcia Gabrielle Paulo</b></div>
+    <div class="diretoria-card"><span>Diretor de Meio Ambiente e Saneamento</span><b>Rubens Pereira de Souza</b></div>
+    <div class="diretoria-card"><span>Diretor dos Direitos Humanos</span><b></b></div>
+    <div class="diretoria-card"><span>Diretor de Assuntos Institucionais e Internacionais</span><b>Guilherme Lima</b></div>
+    <div class="diretoria-card"><span>Diretor de Formação Comunitária</span><b>Maykon Pereira de Melo</b></div>
+    <div class="diretoria-card"><span>Diretor da Juventude, Emprego e Renda</span><b>George Queiroz Vieira</b></div>
+    <div class="diretoria-card"><span>Diretor do Idoso, Aposentados e Pensionistas</span><b>Cleber Maia</b></div>
+    <div class="diretoria-card"><span>Diretor de Cultura, Esporte e Lazer</span><b></b></div>
+    <div class="diretoria-card"><span>Diretor de Assuntos Jurídicos</span><b>Aline Neme Braz Milotti</b></div>
+    <div class="diretoria-card"><span>Diretor de Proteção aos Animais</span><b>Fernando Ribeiro da Silva</b></div>
+    <div class="diretoria-card"><span>Diretor de Segurança</span><b>Edson Carlos Souza Reis</b></div>
+    <div class="diretoria-card"><span>Diretor de Eventos</span><b>Rogerio Jose da Silva</b></div>
+    <div class="diretoria-card"><span>Diretor da Mulher</span><b></b></div>
+    <div class="diretoria-card"><span>Diretor da Criança e Adolescente</span><b></b></div>
+    <div class="diretoria-card"><span>Diretor de Planejamento e Orçamento Participativo</span><b>Welber Ribeiro Barcelos</b></div>
+    <div class="diretoria-card"><span>Diretor de Assuntos Comunitários</span><b>Altair dos Santos</b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Serra A</span><b>Fernando Nunes de Assis</b></div>
+    <div class="diretoria-card"><span>Secretário Regional Serra A</span><b>Antonio Carlos da Silva</b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Serra B</span><b>Carlos Augusto Ferreira Montarroyos</b></div>
+    <div class="diretoria-card"><span>Secretário Regional Serra B</span><b>Anderson Luiz da Costa Ferreira</b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Civit A</span><b>Danilo Cancigliere Mattos</b></div>
+    <div class="diretoria-card"><span>Secretário Regional Civit A</span><b></b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Civit B</span><b></b></div>
+    <div class="diretoria-card"><span>Secretário Regional Civit B</span><b>Jodimar da Silva</b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Castelândia</span><b>Weverson dos Santos Moreira</b></div>
+    <div class="diretoria-card"><span>Secretário Regional Castelândia</span><b>Henrique Lima dos Santos</b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Laranjeiras</span><b></b></div>
+    <div class="diretoria-card"><span>Secretário Regional Laranjeiras</span><b>Marília Ribeiro</b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Carapina</span><b></b></div>
+    <div class="diretoria-card"><span>Secretário Regional Carapina</span><b></b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Anchieta</span><b>Adriana Jesus Arruda</b></div>
+    <div class="diretoria-card"><span>Secretário Regional Anchieta</span><b>Francisco Edson da Silva</b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Praia I</span><b>Gilceia Santiago Simplicio</b></div>
+    <div class="diretoria-card"><span>Secretário Regional Praia I</span><b></b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Praia II</span><b>Francisco Ângelo da Silva</b></div>
+    <div class="diretoria-card"><span>Coordenador Regional Praia III</span><b>Aparecido José de Oliveira</b></div>
+    <div class="diretoria-card"><span>Secretário Regional Praia III</span><b>Ozenir de Paula Ribeiro</b></div>
+    <div class="diretoria-card"><span>1º Conselho Fiscal Titular</span><b>Paulo Sérgio da Silva</b></div>
+    <div class="diretoria-card"><span>2º Conselho Fiscal Titular</span><b>Celina Maria Brandes</b></div>
+    <div class="diretoria-card"><span>3º Conselho Fiscal Titular</span><b>Carlos Henrique Santos de Araujo</b></div>
+    <div class="diretoria-card"><span>1º Conselho Fiscal Suplente</span><b>Sandersson Rodrigues de Almeida</b></div>
+  </div>
+</div>
+<footer>
+  <img src="logo-fams.png" alt="Logo FAMS"><br>
+  <b>FAMS - Federação das Associações de Moradores da Serra</b><br>
+  Unidos, estamos fortalecendo o movimento de bairro.<br>
+  R. Maj. Pissarra, 12 - Serra Centro, Serra - ES, 29176-020<br>
+  CNPJ: 31.475.858/0001-36<br><br>
+  <small>© 2026 FAMS - Todos os direitos reservados | fams.org.br</small>
+</footer>
+<script>
+function filtrarDiretoria(){
+  let termo = document.getElementById('busca-diretoria').value.toLowerCase();
+  document.querySelectorAll('.diretoria-card').forEach(c => {
+    c.style.display = c.innerText.toLowerCase().includes(termo) ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>

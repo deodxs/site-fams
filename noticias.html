@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DEERJEZXH5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-DEERJEZXH5');
+</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Notícias - FAMS | Federação das Associações de Moradores da Serra</title>
+<meta property="og:title" content="Notícias - FAMS | Serra/ES">
+<meta property="og:description" content="Acompanhe todas as notícias e ações da Federação das Associações de Moradores da Serra.">
+<meta property="og:image" content="https://fams.org.br/logo-fams.png">
+<meta property="og:url" content="https://fams.org.br/noticias.html">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="logo-fams.png">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  body{background:#f4f4f4;color:#222}
+  header{background:#fff;padding:5px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+  .logo img{height:120px;width:auto;display:block}
+  nav{display:flex;gap:20px;flex-wrap:wrap}
+  nav a{text-decoration:none;color:#0a7a3a;font-weight:bold;font-size:16px}
+  nav a:hover{color:#ff9900}
+  .container{max-width:1100px;margin:auto;padding:30px 15px}
+  .section-title{font-size:28px;color:#0a7a3a;margin-bottom:5px}
+  .section-sub{color:#666;margin-bottom:20px}
+  .controles{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px;align-items:center}
+  .busca{flex:1;min-width:240px;padding:13px 18px;border:2px solid #0a7a3a;border-radius:30px;font-size:15px}
+  .filtro-btn{background:#fff;color:#0a7a3a;border:2px solid #0a7a3a;padding:10px 18px;border-radius:30px;font-weight:bold;cursor:pointer;font-size:14px}
+  .filtro-btn.ativo,.filtro-btn:hover{background:#0a7a3a;color:#fff}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.08);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform 0.2s,box-shadow 0.2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(0,0,0,0.12)}
+  .card-img-wrap{width:100%;height:220px;background:#eef2ef;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .card-img-wrap img{width:100%;height:100%;object-fit:contain}
+  .card-body{padding:15px;flex:1;display:flex;flex-direction:column}
+  .tag{background:#0a7a3a;color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:8px;align-self:flex-start}
+  .card h3{font-size:17px;margin-bottom:6px;line-height:1.3;color:#111}
+  .card .data{font-size:12px;color:#777;margin-bottom:8px}
+  .card p{font-size:14px;color:#555;line-height:1.5;flex:1}
+  .card .ler-mais{color:#0a7a3a;font-weight:bold;display:block;margin-top:10px;font-size:14px}
+  footer{background:#111;color:#ddd;padding:30px 15px;text-align:center;margin-top:40px}
+  footer img{height:90px;margin-bottom:10px}
+  footer b{color:#fff}
+  @media(max-width:768px){.cards{grid-template-columns:1fr}header{flex-direction:column;gap:5px;padding:10px}.logo img{height:85px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="logo-fams.png" alt="FAMS"></div>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="index.html#quem-somos">A FAMS</a>
+    <a href="diretoria.html">Diretoria</a>
+    <a href="noticias.html">Notícias</a>
+    <a href="index.html#regioes">Regiões</a>
+    <a href="index.html#amo">AMO</a>
+    <a href="cadastro-associacao.html">Cadastrar Associação</a>
+    <a href="index.html#contato">Contato</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1 class="section-title">Todas as Notícias</h1>
+  <p class="section-sub">Acompanhe as ações, reuniões e informações da FAMS nas 11 regiões da Serra.</p>
+
+  <div class="controles">
+    <input class="busca" id="busca" type="text" placeholder="🔍 Buscar notícia por título ou palavra..." oninput="renderizar()">
+    <button class="filtro-btn ativo" onclick="mudarCategoria('TODAS', this)">Todas</button>
+    <button class="filtro-btn" onclick="mudarCategoria('A FAMS', this)">A FAMS</button>
+    <button class="filtro-btn" onclick="mudarCategoria('NOTÍCIAS', this)">Notícias</button>
+    <button class="filtro-btn" onclick="mudarCategoria('INFORMAÇÕES', this)">Informações</button>
+  </div>
+
+  <div class="cards" id="lista-noticias">
+    <p style="grid-column:1/-1;text-align:center;color:#666;background:#fff;padding:30px;border-radius:12px;">Carregando notícias...</p>
+  </div>
+</div>
+
+<footer>
+  <img src="logo-fams.png" alt="Logo FAMS"><br>
+  <b>FAMS - Federação das Associações de Moradores da Serra</b><br>
+  Unidos, estamos fortalecendo o movimento de bairro.<br>
+  R. Maj. Pissarra, 12 - Serra Centro, Serra - ES, 29176-020<br>
+  CNPJ: 31.475.858/0001-36<br><br>
+  <small>© 2026 FAMS - Todos os direitos reservados | fams.org.br</small>
+</footer>
+
+<script>
+const DB_URL = 'https://fams-43f66-default-rtdb.firebaseio.com';
+let todasNoticias = [];
+let categoriaAtual = 'TODAS';
+
+function mudarCategoria(cat, btn) {
+  categoriaAtual = cat;
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('ativo'));
+  btn.classList.add('ativo');
+  renderizar();
+}
+
+function renderizar() {
+  const termo = document.getElementById('busca').value.toLowerCase().trim();
+  const box = document.getElementById('lista-noticias');
+
+  const filtradas = todasNoticias
+    .map((n, index) => ({ ...n, idOriginal: index }))
+    .filter(n => {
+      const catOk = categoriaAtual === 'TODAS' || (n.categoria || '').toUpperCase() === categoriaAtual;
+      const textoOk = !termo || (n.titulo || '').toLowerCase().includes(termo) || (n.texto || '').toLowerCase().includes(termo);
+      return catOk && textoOk;
+    })
+    .reverse();
+
+  if (filtradas.length === 0) {
+    box.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#666;background:#fff;padding:30px;border-radius:12px;">Nenhuma notícia encontrada.</p>';
+    return;
+  }
+
+  box.innerHTML = filtradas.map(n => {
+    const capa = (n.fotos && n.fotos[0]) || n.foto || '';
+    const texto = n.texto || '';
+    const resumo = texto.length > 130 ? texto.substring(0, 130) + '...' : texto;
+    return `
+      <a href="noticia.html?id=${n.idOriginal}" class="card">
+        ${capa ? `<div class="card-img-wrap"><img src="${capa}" alt="${n.titulo}"></div>` : ''}
+        <div class="card-body">
+          <span class="tag">${n.categoria || 'NOTÍCIAS'}${n.video ? ' • 🎥 Vídeo' : ''}</span>
+          <h3>${n.titulo}</h3>
+          <span class="data">${n.data || ''}</span>
+          <p>${resumo}</p>
+          <span class="ler-mais">Ler notícia completa →</span>
+        </div>
+      </a>
+    `;
+  }).join('');
+}
+
+async function carregar() {
+  try {
+    const resp = await fetch(`${DB_URL}/dados_fams/noticias.json?t=${Date.now()}`);
+    todasNoticias = (await resp.json()) || [];
+    renderizar();
+  } catch (e) {
+    document.getElementById('lista-noticias').innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#666;background:#fff;padding:30px;border-radius:12px;">Erro ao carregar notícias.</p>';
+  }
+}
+carregar();
+</script>
+<script>
+(function registrarVisita() {
+  const DB = 'https://fams-43f66-default-rtdb.firebaseio.com';
+  const pagina = window.location.pathname.split('/').pop() || 'index.html';
+  const idNoticia = new URLSearchParams(window.location.search).get('id');
+
+  // 1) Soma +1 no total geral do site
+  fetch(`${DB}/dados_fams/visitas/total.json`)
+    .then(r => r.json())
+    .then(n => fetch(`${DB}/dados_fams/visitas/total.json`, {
+      method: 'PUT',
+      body: JSON.stringify((Number(n) || 0) + 1)
+    }))
+    .catch(() => {});
+
+  // 2) Se for uma notícia específica, soma +1 nela também
+  if (pagina === 'noticia.html' && idNoticia !== null) {
+    fetch(`${DB}/dados_fams/visitas/noticias/${idNoticia}.json`)
+      .then(r => r.json())
+      .then(n => fetch(`${DB}/dados_fams/visitas/noticias/${idNoticia}.json`, {
+        method: 'PUT',
+        body: JSON.stringify((Number(n) || 0) + 1)
+      }))
+      .catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>

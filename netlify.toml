@@ -1,0 +1,8 @@
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/noticia.html"
+  to = "/.netlify/functions/noticia"
+  status = 200
+  force = true

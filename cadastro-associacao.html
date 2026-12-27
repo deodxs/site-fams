@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastrar Associação - FAMS</title>
+<link rel="icon" type="image/png" href="logo-fams.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{background:#f4f4f4;color:#222}header{background:#fff;padding:5px 25px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,0.1)}.logo img{height:140px;width:auto;display:block}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none;color:#0a7a3a;font-weight:bold;font-size:16px}nav a:hover{color:#ff9900}.container{max-width:650px;margin:auto;padding:30px 15px}.box{background:#fff;padding:30px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}h2{color:#0a7a3a;margin-bottom:5px;font-size:26px}p.sub{color:#666;margin-bottom:20px}label{font-weight:bold;display:block;margin-top:15px;font-size:14px}input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin-top:5px;font-size:16px}textarea{height:100px}button{background:#0a7a3a;color:#fff;border:none;padding:15px;width:100%;border-radius:30px;font-size:17px;font-weight:bold;margin-top:20px;cursor:pointer}button:disabled{background:#888;cursor:not-allowed}.btn-yellow{background:#ffcc00;color:#000}.ok{display:none;background:#eaf7ef;border:1px solid #0a7a3a;padding:15px;border-radius:10px;margin-top:20px;text-align:center}footer{background:#111;color:#ddd;padding:30px 15px;text-align:center;margin-top:30px}footer img{height:100px;margin-bottom:10px}footer b{color:#fff}@media(max-width:768px){header{flex-direction:column;gap:5px;padding:10px}.logo img{height:95px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="logo-fams.png" alt="FAMS"></div>
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="index.html#quem-somos">A FAMS</a>
+    <a href="diretoria.html">Diretoria</a>
+    <a href="noticias.html">Notícias</a>
+    <a href="index.html#regioes">Regiões</a>
+    <a href="index.html#amo">AMO</a>
+    <a href="cadastro-associacao.html">Cadastrar Associação</a>
+    <a href="index.html#contato">Contato</a>
+  </nav>
+</header>
+<div class="container"><div class="box"><h2>Cadastrar Minha Associação</h2><p class="sub">Preencha os dados da sua associação de moradores para fazer parte da FAMS. É rápido, leva 1 minuto.</p>
+<label>Nome da Associação *</label><input id="nome" placeholder="Ex: Associação de Moradores de Laranjeiras">
+<label>CNPJ (se tiver)</label><input id="cnpj" placeholder="00.000.000/0000-00">
+<label>Região da FAMS *</label><select id="regiao"><option>Serra A</option><option>Serra B</option><option>Civit A</option><option>Civit B</option><option>Laranjeiras</option><option>Praia I</option><option>Praia II</option><option>Praia III</option><option>Anchieta</option><option>Carapina</option><option>Castelândia</option></select>
+<label>Bairro *</label><input id="bairro" placeholder="Ex: Laranjeiras">
+<label>Endereço da Associação</label><input id="endereco" placeholder="Rua, número, bairro">
+<label>Nome do Presidente(a) *</label><input id="presidente" placeholder="Nome completo">
+<label>WhatsApp do Presidente(a) *</label><input id="whats" placeholder="(27) 99999-9999">
+<label>E-mail</label><input id="email" placeholder="associacao@email.com">
+<label>Quantos associados tem hoje?</label><input id="associados" type="number" placeholder="Ex: 120">
+<label>Data de Fundação</label><input id="fundacao" type="date">
+<label>O que sua associação mais precisa hoje?</label><textarea id="obs" placeholder="Ex: Asfalto, iluminação, regularização fundiária..."></textarea>
+<button id="btn-enviar" onclick="enviar()">✅ ENVIAR CADASTRO PARA A FAMS</button>
+<div class="ok" id="ok"><b>✅ Cadastro enviado com sucesso!</b><br>A FAMS recebeu seu cadastro. Em breve vamos entrar em contato.<br><br><a href="index.html" class="btn-yellow" style="display:inline-block;padding:12px 25px;border-radius:30px;text-decoration:none;font-weight:bold">Voltar para o site</a></div>
+</div></div>
+<footer><img src="logo-fams.png" alt="Logo FAMS"><br><b>FAMS - Federação das Associações de Moradores da Serra</b><br>R. Maj. Pissarra, 12 - Serra Centro, Serra - ES, 29176-020<br>CNPJ: 31.475.858/0001-36<br><br><small>© 2026 FAMS - Todos os direitos reservados | fams.org.br</small></footer>
+
+<script>
+const DB_URL = 'https://fams-43f66-default-rtdb.firebaseio.com';
+
+async function enviar() {
+  let d = {
+    nome: document.getElementById('nome').value.trim(),
+    cnpj: document.getElementById('cnpj').value.trim(),
+    regiao: document.getElementById('regiao').value,
+    bairro: document.getElementById('bairro').value.trim(),
+    endereco: document.getElementById('endereco').value.trim(),
+    presidente: document.getElementById('presidente').value.trim(),
+    whats: document.getElementById('whats').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    associados: document.getElementById('associados').value.trim(),
+    fundacao: document.getElementById('fundacao').value,
+    obs: document.getElementById('obs').value.trim(),
+    data: new Date().toLocaleDateString('pt-BR')
+  };
+
+  if (!d.nome || !d.bairro || !d.presidente || !d.whats) {
+    alert('Preencha: Nome da associação, Bairro, Presidente e WhatsApp');
+    return;
+  }
+
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled = true;
+  btn.innerText = '⏳ Enviando cadastro...';
+
+  try {
+    const respGet = await fetch(`${DB_URL}/dados_fams/associacoes.json?t=${Date.now()}`);
+    let lista = await respGet.json();
+    if (!Array.isArray(lista)) lista = [];
+
+    lista.unshift(d);
+
+    const respPut = await fetch(`${DB_URL}/dados_fams/associacoes.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(lista)
+    });
+
+    if (respPut.ok) {
+      document.getElementById('ok').style.display = 'block';
+      window.scrollTo(0, document.body.scrollHeight);
+      document.getElementById('nome').value = '';
+      document.getElementById('cnpj').value = '';
+      document.getElementById('bairro').value = '';
+      document.getElementById('endereco').value = '';
+      document.getElementById('presidente').value = '';
+      document.getElementById('whats').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('associados').value = '';
+      document.getElementById('fundacao').value = '';
+      document.getElementById('obs').value = '';
+    } else {
+      alert('Erro ao salvar o cadastro. Tente novamente.');
+    }
+  } catch (e) {
+    alert('Falha na comunicação com o servidor. Verifique sua internet.');
+  } finally {
+    btn.disabled = false;
+    btn.innerText = '✅ ENVIAR CADASTRO PARA A FAMS';
+  }
+}
+</script>
+</body>
+</html>
